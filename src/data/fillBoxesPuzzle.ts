@@ -1,8 +1,5 @@
 import type { FillBoxesPuzzle, FillCell } from "../types";
 
-/* ===============================
-   AUTO BUILD HELPERS (string cells)
-   =============================== */
 
 function buildFixedRow(rowIndex: number, values: string[]): FillCell[] {
   return values.map((value, c) => ({
@@ -25,14 +22,35 @@ function buildFixedCol(colIndex: number, values: string[]): FillCell[] {
 
 // MUST be exactly 14 entries (cols)
 const FIRST_ROW: string[] = [
-  "MO", "CALLSIGN", "TAIL NO.", "TYPE", "MISSION", "TARGET AO", "POB",
-  "IFF3", "ETD", "ATD", "ETA", "ATA", "PILOT", "CO PILOT",
+  "MO", 
+  "CALLSIGN", 
+  "TAIL NO.", 
+  "TYPE", 
+  "MISSION", 
+  "TARGET AO", 
+  "POB",
+  "IFF3", 
+  "ETD", 
+  "ATD", 
+  "ETA", 
+  "ATA", 
+  "PILOT", 
+  "CO PILOT",
 ];
 
 // MUST be exactly 11 entries (rows)
 const FIRST_COL: string[] = [
-  "MO", "1400001", "1400001", "1400001", "1400001", "1400001", "1400001", 
-  "1400001", "1400001", "1400001", "1400001"
+  "MO",
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001", 
+  "1400001"
 ];
 
 function assertSize(name: string, arr: any[], expected: number) {
@@ -41,13 +59,12 @@ function assertSize(name: string, arr: any[], expected: number) {
   }
 }
 
+// size for board
 assertSize("FIRST_ROW", FIRST_ROW, 14);
 assertSize("FIRST_COL", FIRST_COL, 11);
 
-/* ===============================
-   PUZZLE
-   =============================== */
 
+//Modify PassageText to change the passage
 export const DEMO_FILLBOXES: FillBoxesPuzzle = {
   id: "fill-14x11",
   rows: 11,
@@ -57,9 +74,10 @@ export const DEMO_FILLBOXES: FillBoxesPuzzle = {
   passageText:
     "// Start of Transmission // \n\n0700H: From LTA Chia, information for you, there will be a total of 10 flights today. The flights will consist of both fighters and choppers. There will be a total of 6 fighters and 4 choppers in operation from 0800H to 1400H. Get back to you with more information. \n\n0710H: From LTA Chia, information for you, TIGER flight or 2x F15s will be conducting a TI mission from 0800H to 1000H with 2 POB each. Leading the flight will be MAJ Kong L T and MAJ Lee T W. Their co-pilot will be CPT Tan J Q and CPT Foo F T respectively. VIPER flight of 2 will follow up join with TIGER flight of 2 at 0900H but will be doing their own General Handling at D4 with 2x F16s. \n\n0725H: From LTA Chia, information for you, from SBAB, 1x CH47 will be conducting troop lift at SBZ at 10000FT with 10 POB. All fighters transiting to exercise caution. They will be adopting callsign STALLION 01. Dy CO 127 SQN, MAJ Lee M S will be leading the flight. Also before that, 1x NH, RABBIT 01 will be conducting an ASW mission at South China Sea with 5 POB at 2000FT and below. Fighters are to remain visual despite the low altitude mission. \n\n0730H: From LTA Chia, information for you, the last mission will be conducted by PYTHON flight of 2x F15s with 2 POB. They will be doing a TI mission at D14/15 from 1100H to 1400H. Supporting the PYTHON flight of two will be 1x MRTT, callsign RAINBOW, will take off from CAB to D14/15 to support air to air refuelling. POB is 10 and ETD is 1100H. AAR is estimated to commence at 1200H. They will RTB together with PYTHON. \n\n0735H: From LTA Chia, information for you, take note 1x AH, callsign REDHAWK 01 will be conducting FCF at AB at 0930H. Leading the flight will be MAJ Tan R T and MAJ Pay V J. Their co-pilot will be CPT Chan R Q and CPT Koh N D respectively. However, they have reported to have taken off early at 0927H but still expected to return at 1000H with no change. The flight will be managed by CPT Chan P L and LTA Toh B C. All pilots to exercise situation. \n\n// End of Transmission //",
 
+
+    // r is row, c is col, value is the string in the cell, locked means user cannot edit
   presetCells: [
     ...buildFixedRow(0, FIRST_ROW),
-
     ...buildFixedCol(0, FIRST_COL),
 
     { r: 1, c: 2, value: "34", locked: true },
@@ -174,6 +192,7 @@ export const DEMO_FILLBOXES: FillBoxesPuzzle = {
   ],
 
   // ONLY cells users must fill
+  //format is "r,c": "ANSWER" (starts from white boxes)
   answerKey: {
     "1,1": "TIGER01",
     "1,4": "TI",
