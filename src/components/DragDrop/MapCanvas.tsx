@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 import DropZone from "./DropZone";
-import { MAP_ZONES } from "../../data/dragDropData";
 import mapImage from "../../assets/map/map.png";
 
 type Props = {
@@ -12,6 +11,7 @@ type Props = {
   time: number;
   onFinish: () => void;
   onClear: () => void;
+  zones: any[];
 };
 
 export default function MapCanvas({
@@ -22,6 +22,7 @@ export default function MapCanvas({
   time,
   onFinish,
   onClear,
+  zones
 }: Props) {
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -40,7 +41,6 @@ export default function MapCanvas({
 
   return (
     <section className="map-section">
-      {/* TOP BAR */}
       <div className="map-header">
         <div className="map-timer">⏱ {time}s</div>
 
@@ -59,7 +59,6 @@ export default function MapCanvas({
         </div>
       </div>
 
-      {/* MAP */}
       <div
         className="map-canvas"
         onWheel={(e) => {
@@ -116,16 +115,19 @@ export default function MapCanvas({
             draggable={false}
           />
 
-          {MAP_ZONES.map((zone) => (
-            <DropZone
-              key={zone.id}
-              zone={zone}
-              placedItem={placements[zone.id]}
-              incorrect={incorrectZones.includes(zone.id)}
-              correct={correctZones.includes(zone.id)}
-              onDrop={onDrop}
-            />
-          ))}
+          {zones.map((z) => {
+
+            return (
+              <DropZone
+                key={z.id}
+                zone={z}
+                placedItem={placements[z.id]}
+                incorrect={incorrectZones.includes(z.id)}
+                correct={correctZones.includes(z.id)}
+                onDrop={onDrop}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

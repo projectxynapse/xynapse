@@ -1,7 +1,6 @@
 import { supabase } from "../lib/supabase";
 import type { MixMatchPuzzle } from "../types";
 
-/** Match whatever you store in DB. I strongly recommend storing normalized codes: "bvm", "mod1" */
 function normGameCode(x: string) {
   return x.trim().toLowerCase().replace(/\s+/g, "");
 }
@@ -11,9 +10,6 @@ export async function loadMixMatchPuzzle(rawGameCode: string): Promise<MixMatchP
 
   console.log("loadMixMatchPuzzle gameCode:", gameCode);
 
-
-
-  // 1) Fetch tiles (expect 25)
   const { data: tiles, error: tileErr } = await supabase
     .from("mixmatch_tiles")
     .select("id, position, question, correct_option_id, game_code")
@@ -21,7 +17,6 @@ export async function loadMixMatchPuzzle(rawGameCode: string): Promise<MixMatchP
     .order("position", { ascending: true });
 
   if (tileErr) {
-    // This is where RLS errors show up too
     throw new Error(`mixmatch_tiles query failed: ${tileErr.message}`);
   }
 
@@ -39,7 +34,6 @@ export async function loadMixMatchPuzzle(rawGameCode: string): Promise<MixMatchP
     );
   }
 
-  // 2) Fetch options (expect 35, but allow >=25)
   const { data: options, error: optErr } = await supabase
     .from("mixmatch_options")
     .select("id, position, answer, game_code")
@@ -63,7 +57,6 @@ export async function loadMixMatchPuzzle(rawGameCode: string): Promise<MixMatchP
     );
   }
 
-  // 3) Validate: each tile's correct_option_id must exist in options list
   const optionIdSet = new Set(options.map((o) => String(o.id)));
   const missing = tiles
     .map((t) => String(t.correct_option_id))
@@ -78,7 +71,6 @@ export async function loadMixMatchPuzzle(rawGameCode: string): Promise<MixMatchP
     );
   }
 
-  // 4) Build puzzle
   const puzzle: MixMatchPuzzle = {
     id: gameCode,
     size: 5,

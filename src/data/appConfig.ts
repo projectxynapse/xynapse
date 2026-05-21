@@ -9,17 +9,6 @@ export type SingleMode = "aosx" | "summary" | "fillblank";
 
 export type AppMode = TeamMode
 
-/* =========================
-   TOPICS (Supabase questions.game_code)
-   ========================= */
-
-/**
- * IMPORTANT:
- * Normalize Supabase codes to these IDs.
- * - "MOD 2A" -> "mod2a"
- * - "mod_2a" -> "mod2a"
- * - "mod2a"  -> "mod2a"
- */
 export type TopicId = "avm" | "bvm" | "mod2a1" | "mod2b" | "mod1" | "mod2a2";
 
 export function normTopic(code: string) {
@@ -38,11 +27,6 @@ export const TOPIC_LABELS: Record<TopicId, string> = {
   mod1: "MOD 1",
   mod2a2: "BEACON POINTS"
 };
-
-/* =========================
-   TEAM GAMES
-   ========================= */
-
 export type TeamGameId = "bingo" | "category" | "mixmatch" | "beaconpoints";
 
 export type TeamGameMeta = {
@@ -117,10 +101,6 @@ export function tgPlayPath(mode: TeamMode, gameId: TeamGameId) {
   return `/${mode}/${gameId}/play`;
 }
 
-/* =========================
-   SINGLE-PLAYER GAMES
-   ========================= */
-
 export type SinglePlayerGameId = "crossword" | "fillblank";
 
 export type SinglePlayerGameMeta = {
@@ -176,11 +156,6 @@ export function spStartPath(mode: SingleMode, gameId: SinglePlayerGameId) {
 export function spPlayPath(mode: SingleMode, gameId: SinglePlayerGameId) {
   return `/${mode}/${gameId}/play`;
 }
-
-/* =========================
-   TYPE GUARDS (very useful in dispatchers)
-   ========================= */
-
 export function isTeamMode(m: any): m is TeamMode {
   return m === "aos" || m === "aosx" || m === "summary";
 }
@@ -194,27 +169,6 @@ export function isSinglePlayerGameId(x: string): x is SinglePlayerGameId {
 export function isTeamGameId(x: string): x is TeamGameId {
   return Object.prototype.hasOwnProperty.call(teamGames, x);
 }
-
-/* =========================
-   NAV (dynamic, matches your spec)
-   ========================= */
-
-/*NAV SETTINGS
-
-AOS:
-- AOS BVM (Category)
-- AOS AVM (Bingo)
-
-AOSX: 
-- AOSX Mod 1 (Category)
-- AOSX Mod 2A.1 (Bingo)
-- AOSX Mod 2A.2 (Beacon Points)
-- AOSX Mod 2B (Physical Bingo Board)
-
-summary:
-- ACVITIY 1
-- ACVITIY 2
-- ACVITIY 3*/
 
 export type NavItem =
   | { type: "link"; label: string; to: string }

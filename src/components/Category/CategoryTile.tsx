@@ -1,13 +1,8 @@
 // src/components/Category/CategoryTile.tsx
 import { useDrop } from "react-dnd";
 import type { Team } from "../../types";
-import type { CategoryTile as CatTile } from "../../pages/Team/Category/categoryTypes";
+import type { CategoryTile as CatTile } from "../../types";
 
-/**
- * Bingo-like color treatment:
- * - Tile background = a lighter translucent tint of team color
- * - Pill background = solid team color
- */
 function hexToRgb(hex: string) {
   const h = hex.replace("#", "").trim();
   const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;

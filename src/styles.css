@@ -267,7 +267,7 @@ body{
   outline: none;
 }
 .teamInputHasMascot{
-  padding-right: 52px; /* space for mascot button inside input */
+  padding-right: 52px; 
 }
 
 .mascotInsideBtn{
@@ -1823,13 +1823,11 @@ body{
   
 }
 
-/* Frame that defines map bounds */
 .map-frame {
   position: relative;
   height: 80vh;
 }
 
-/* Map image */
 .map-image {
   width: 100%;
   height: 100%;
@@ -1848,7 +1846,7 @@ body{
 .zone-hitbox {
   background: transparent;
   pointer-events: auto;
-  /* outline: 2px dashed rgba(0,255,0,0.6); */
+  outline: 2px dashed rgba(0,255,0,0.6);
   z-index: 5;
   font-size: clamp(10px, .7vw, 14px);
 }
@@ -1896,7 +1894,6 @@ body{
   place-items: center;
 }
 
-/* Incorrect answer (after Finish) */
 .zone-wrong {
   background: #fee2e2;
   color: #991b1b;
@@ -2365,7 +2362,6 @@ body{
   box-shadow: 0 0 0 1px rgba(40, 200, 120, 0.45) inset;
 }
 
-/* wrong (red) */
 .mixMatchPlacedChipWrong,
 .mixMatchPlacedChipBad {
   background: rgba(255, 70, 70, 0.22);
@@ -2379,7 +2375,6 @@ body{
   box-shadow: 0 0 0 1px rgb(255, 153, 0) inset;
 }
 
-/* dragging effect */
 .mixMatchPlacedChipDragging {
  opacity: 0.45;
   filter: brightness(1.15);
@@ -2412,28 +2407,24 @@ body{
 .mmChipWrong   { outline: 2px solid rgba(255, 80, 80, 0.9); }
 .mmChipDragging { opacity: 0.6; }
 
-/* greyed when already used */
 .mixMatchOptUsed {
   opacity: 0.35;
   cursor: not-allowed;
   filter: grayscale(0.4);
 }
 
-/* correct after submit */
 .mixMatchOptCorrect {
   background: rgba(40, 200, 120, 0.18);
   border-color: rgba(40, 200, 120, 0.45);
   color: #b9ffd9;
 }
 
-/* wrong after submit */
 .mixMatchOptWrong {
   background: rgba(255, 70, 70, 0.18);
   border-color: rgba(255, 70, 70, 0.45);
   color: #ffd1d1;
 }
 
-/* disabled state (used or locked) */
 .mixMatchOptDisabled {
   cursor: not-allowed;
 }
@@ -2442,62 +2433,48 @@ body{
   box-shadow: 0 0 0 2px rgba(120,180,255,0.45) inset;
 }
 
-/* =========================
-   MixMatch layout: prevent overflow
-   ========================= */
-
-/* make the whole play area not spill outside the viewport */
 .mixMatchLayout {
-  height: calc(100vh - 120px); /* adjust if your topbar is taller/shorter */
-  min-height: 0;              /* IMPORTANT for flex children scroll */
+  height: calc(100vh - 120px); 
+  min-height: 0;            
   overflow: hidden;
 }
 
-/* left column (option bank) should be scroll container */
 .mixMatchLeft {
-  min-height: 0;              /* IMPORTANT */
+  min-height: 0;              
   overflow: hidden;
   display: flex;
 }
 
-/* bank wrapper fills column + provides scroll body */
 .mixMatchBankWrap {
   width: 100%;
-  min-height: 0;              /* IMPORTANT */
+  min-height: 0;              
   display: flex;
   flex-direction: column;
 }
 
-/* make ONLY the options list scroll */
 .mixMatchBank {
-  min-height: 0;              /* IMPORTANT */
+  min-height: 0;              
   overflow-y: auto;
   overflow-x: hidden;
-  padding-right: 6px;         /* space for scrollbar */
+  padding-right: 6px;         
   -webkit-overflow-scrolling: touch;
   display: flex;
   flex-wrap: wrap;
 }
 
-/* optional: keep the bank title sticky */
 .mixMatchBankWrap .cardTitle {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: rgba(0,0,0,0.35);   /* match your dark glass look */
+  background: rgba(0,0,0,0.35);   
   backdrop-filter: blur(8px);
   padding: 10px 0;
 }
 
-/* ensure the hint doesn't push options offscreen */
 .mixMatchBankWrap .hint {
   margin-top: 10px;
   flex: 0 0 auto;
 }
-
-/* =========================
-   If your bank is inside a "glow" card and still blocks clicks:
-   ========================= */
 .mixMatchBankWrap,
 .mixMatchBank {
   pointer-events: auto;
@@ -2645,12 +2622,10 @@ body{
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* rank */
 .rank {
   font-weight: 700;
 }
 
-/* team cell */
 .teamCell {
   font-weight: 600;
 }
@@ -2664,7 +2639,6 @@ body{
   margin-right: 8px;
 }
 
-/* total highlight */
 .totalCol {
   color: #ffd54f;
 }
@@ -2723,7 +2697,6 @@ body{
   color: white;
 }
 
-/* ===== Overlay background ===== */
 .fillCompleteOverlay {
   position: fixed;
   inset: 0;
@@ -2735,7 +2708,6 @@ body{
   z-index: 1000;
 }
 
-/* ===== Card ===== */
 .fillCompleteCard {
   background: #161a22;
   padding: 40px 48px;
@@ -2746,29 +2718,22 @@ body{
   min-width: 320px;
 }
 
-/* Title */
 .fillCompleteTitle {
   font-size: 26px;
   font-weight: 700;
   margin-bottom: 14px;
 }
 
-/* Big time */
 .fillCompleteTime {
   font-size: 42px;
   font-weight: 800;
   color: #4ade80; /* green */
 }
 
-/* small label */
 .fillCompleteHint {
   opacity: 0.7;
   margin-top: 6px;
 }
-
-/* =====================================
-   REUSABLE MODERN SCROLL CONTAINER
-   ===================================== */
 
 .scrollContainer {
   max-height: 100vh;

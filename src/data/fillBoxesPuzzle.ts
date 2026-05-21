@@ -22,9 +22,6 @@ function buildFixedCol(colIndex: number, values: string[]): FillCell[] {
   }));
 }
 
-/* ===============================
-   YOUR FIXED HEADER VALUES
-   =============================== */
 
 // MUST be exactly 14 entries (cols)
 const FIRST_ROW: string[] = [
@@ -222,8 +219,6 @@ export const DEMO_FILLBOXES: FillBoxesPuzzle = {
     "10,10": "1400H",
     "10,13": "KOH N D",
 
-
-    
   },
 
   caseInsensitive: true,

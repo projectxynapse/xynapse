@@ -1,15 +1,5 @@
 import { useDrop, useDrag } from "react-dnd";
-import { Zone } from "../types";
-
-type DragItem = { label: string; fromZoneId?: string };
-
-type DropZoneProps = {
-  zone: Zone;
-  placedItem?: string;
-  incorrect: boolean;
-  correct: boolean; 
-  onDrop: (zoneId: string, itemId: string, fromZoneId?: string) => void;
-};
+import { DragItem, DropZoneProps } from "../../types";
 
 export default function DropZone({
   zone,

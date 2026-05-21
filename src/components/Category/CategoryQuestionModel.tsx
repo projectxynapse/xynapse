@@ -6,16 +6,9 @@ import CountdownTimer from "../Common/CountdownTimer";
 import type {
   CategoryOptionKey,
   CategoryPhase,
-} from "../../pages/Team/Category/categoryTypes";
+  RevealState
+} from "../../types";
 
-type RevealState = {
-  correct: CategoryOptionKey;
-  chosen: CategoryOptionKey | null;
-  wasCorrect: boolean;
-  pointsAwarded: number;
-  winnerTeamId: string | null;
-  message: string;
-};
 
 export default function CategoryQuestionModel(props: {
   onTimeout: (() => void) | undefined;
