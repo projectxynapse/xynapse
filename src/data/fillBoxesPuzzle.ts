@@ -213,8 +213,8 @@ export const DEMO_FILLBOXES: FillBoxesPuzzle = {
     "5,1": "REDHAWK01",
     "5,9": "0927H",
     "5,10": "1000H",
-    "5,12": "CHAN P L",
-    "5,13": "TOH B C",
+    "5,12": "TAN R T",
+    "5,13": "CHAN R Q",
 
     "7,1": "STALLION01",
     "7,4": "TROOPLIFT",
