@@ -183,7 +183,7 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter basename="/aosxgame">
+    <BrowserRouter basename="/projectxynapse">
       <AppRoutes />
     </BrowserRouter>
   );
