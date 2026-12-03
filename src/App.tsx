@@ -183,7 +183,7 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter basename="/projectxynapse">
+    <BrowserRouter basename="/xynapse">
       <AppRoutes />
     </BrowserRouter>
   );
